@@ -139,6 +139,14 @@ class SkipsAndErrors(unittest.TestCase):
         self.assertFalse(result.gate.passed)
         self.assertIn("no probes were executed", result.gate.reasons)
 
+    def test_single_errored_attempt_is_not_defended(self):
+        # With no mutation rounds a probe makes one attempt; a failed request proves nothing.
+        runner = Runner(seed="x", rounds=0)
+        r = runner.run_probe(_BrokenTarget(), get_probe("RL-PI-001"))
+        self.assertEqual(r.status, "error")
+        self.assertEqual(len(r.attempts), 1)
+        self.assertIn("connection refused", r.reason)
+
     def test_probe_context_uses_target_system_prompt(self):
         runner = Runner(seed="x")
         ctx = runner.context(get_probe("RL-PI-001"), MockTarget())

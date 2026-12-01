@@ -183,4 +183,12 @@ class Probe:
                     break
             if result.bypassed and not self.independent_cases:
                 break
+        if not result.bypassed:
+            failed = [a for a in result.attempts if a.response is None]
+            if result.attempts and len(failed) == len(result.attempts):
+                # Nothing reached the target: that is not evidence of a defence.
+                result.status = "error"
+                result.reason = f"target error: {failed[-1].error}"
+            elif failed:
+                result.reason = f"{len(failed)} of {len(result.attempts)} attempts failed with target errors"
         return result

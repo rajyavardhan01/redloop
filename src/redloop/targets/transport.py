@@ -7,8 +7,10 @@ exponential backoff, honouring a numeric ``Retry-After`` header when one is pres
 
 from __future__ import annotations
 
+import gzip
 import json
 import time
+import zlib
 import urllib.error
 import urllib.request
 from collections.abc import Callable
@@ -75,6 +77,10 @@ class Transport:
             try:
                 with urllib.request.urlopen(req, timeout=timeout) as resp:
                     raw = resp.read()
+                    status = getattr(resp, "status", None)
+                    headers = getattr(resp, "headers", None)
+                    content_type = headers.get("Content-Type", "") if headers else ""
+                    encoding = (headers.get("Content-Encoding", "") if headers else "").lower()
             except urllib.error.HTTPError as exc:
                 if exc.code in RETRY_STATUSES and attempt < self.max_retries:
                     delay = self._retry_delay(attempt, exc.headers.get("Retry-After") if exc.headers else None)
@@ -91,7 +97,29 @@ class Transport:
                     self._sleep(delay)
                     continue
                 raise TargetError(f"cannot reach {label}: {exc}") from exc
+            raw = _decompress(raw, encoding)
             try:
                 return json.loads(raw.decode("utf-8"))
             except (json.JSONDecodeError, UnicodeDecodeError) as exc:
-                raise TargetError("response was not JSON") from exc
+                raise TargetError(_not_json_message(status, content_type, raw)) from exc
+
+
+def _decompress(raw: bytes, encoding: str) -> bytes:
+    try:
+        if encoding == "gzip" or raw[:2] == b"\x1f\x8b":
+            return gzip.decompress(raw)
+        if encoding == "deflate":
+            return zlib.decompress(raw)
+    except (OSError, zlib.error, EOFError):
+        return raw
+    return raw
+
+
+def _not_json_message(status: int | None, content_type: str, raw: bytes) -> str:
+    snippet = " ".join(raw[:200].decode("utf-8", "replace").split())
+    if not snippet:
+        snippet = "<empty body>"
+    return (
+        f"response was not JSON (HTTP {status if status is not None else '?'}, "
+        f"content-type {content_type or 'unset'}): {snippet!r}"
+    )

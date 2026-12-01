@@ -231,6 +231,12 @@ def _finish_run(args, cfg, runner, descriptor, threats, acceptances, ev_dir, tm_
     _emit(render(result, args.format, color=color, artifact_uri=artifact), args.output)
     if args.output and args.format != "text":
         sys.stderr.write(render(result, "text"))
+    if result.metrics.get("probes_executed", 0) == 0 and result.metrics.get("probes_errored", 0) > 0:
+        errors = sorted({r.reason for r in result.probe_results if r.status == "error" and r.reason})
+        print("redloop: every probe failed with a target error; nothing was tested:", file=sys.stderr)
+        for err in errors[:3]:
+            print(f"  - {err}", file=sys.stderr)
+        return EXIT_USAGE
     return EXIT_OK if result.gate.passed else EXIT_GATE
 
 

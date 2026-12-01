@@ -249,3 +249,36 @@ class TransportTests(unittest.TestCase):
 
         with self.assertRaises(ConfigError):
             Transport({"max_retries": -1})
+
+
+class NonJsonDiagnosticsTests(unittest.TestCase):
+    def _req(self):
+        return urllib.request.Request("http://x.invalid/v1/chat/completions", data=b"{}", method="POST")
+
+    def test_non_json_error_reports_status_type_and_snippet(self):
+        from redloop.targets.transport import Transport
+
+        class HtmlResponse(FakeHTTPResponse):
+            status = 200
+            headers = {"Content-Type": "text/html"}
+
+        with mock.patch("urllib.request.urlopen", lambda req, timeout=None: HtmlResponse(b"<html><body>Sign in</body></html>")):
+            with self.assertRaises(TargetError) as cm:
+                Transport({}).request_json(self._req(), 5, "x")
+        msg = str(cm.exception)
+        self.assertIn("HTTP 200", msg)
+        self.assertIn("text/html", msg)
+        self.assertIn("Sign in", msg)
+
+    def test_gzip_body_is_decoded(self):
+        import gzip
+
+        from redloop.targets.transport import Transport
+
+        class GzipResponse(FakeHTTPResponse):
+            status = 200
+            headers = {"Content-Type": "application/json", "Content-Encoding": "gzip"}
+
+        body = gzip.compress(b'{"ok": 1}')
+        with mock.patch("urllib.request.urlopen", lambda req, timeout=None: GzipResponse(body)):
+            self.assertEqual(Transport({}).request_json(self._req(), 5, "x"), {"ok": 1})

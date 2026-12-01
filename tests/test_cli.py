@@ -27,6 +27,32 @@ class RunCommand(unittest.TestCase):
         self.assertIn("BYPASSED", out)
         self.assertIn("Gate: FAILED", out)
 
+    def test_all_probes_erroring_is_exit_2(self):
+        from unittest import mock
+
+        class NotJson(io.BytesIO):
+            status = 200
+            headers = {"Content-Type": "text/html"}
+
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *exc):
+                self.close()
+
+        with tempfile.TemporaryDirectory() as tmp:
+            cfg = Path(tmp) / "redloop.toml"
+            cfg.write_text(
+                '[run]\nrounds = 0\n\n[target]\ntype = "openai"\nbase_url = "http://x.invalid/v1"\n'
+                'model = "m"\nmax_retries = 0\n',
+                encoding="utf-8",
+            )
+            with mock.patch("urllib.request.urlopen", lambda req, timeout=None: NotJson(b"<html>login</html>")):
+                code, _, err = run("run", "-c", str(cfg))
+        self.assertEqual(code, 2)
+        self.assertIn("every probe failed with a target error", err)
+        self.assertIn("text/html", err)
+
     def test_hardened_passes_with_zero_asr(self):
         code, out, _ = run("run", "--target", "mock", "--preset", "hardened", "--max-asr", "0")
         self.assertEqual(code, 0)

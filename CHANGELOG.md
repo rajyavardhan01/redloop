@@ -11,6 +11,10 @@ All notable changes to this project are documented here. The format follows
 - Client-side pacing (`requests_per_minute`) and retries with exponential backoff that honour
   `Retry-After`, for the `openai` and `http` targets.
 - `[sandbox] command` to override the container image's default command.
+- Non-JSON responses are reported with HTTP status, content type and a short body snippet;
+  gzip-encoded bodies are decoded.
+- A probe counts as defended only if at least one attempt reached the target; `redloop run`
+  exits with code 2 when every probe failed with a target error.
 - `examples/redloop-github-models.toml` and a scheduled workflow that red-teams a real hosted
   model through GitHub Models.
 - Threat model as code (`threatmodel.toml`): 16 component types, flows, and a rule engine
