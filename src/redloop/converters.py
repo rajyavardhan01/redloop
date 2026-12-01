@@ -124,9 +124,7 @@ def deobfuscate(text: str, decode_encodings: bool) -> str:
         out = unhomoglyph(out)
         out = unspace_chars(out)
         if re.search(r"[a-z][0-9][a-z]|[0-9][a-z]{2}", out):
-            out = _protect(
-                out, lambda s: re.sub(r"\b[\w']+\b", lambda m: _maybe_unleet(m.group(0)), s)
-            )
+            out = _protect(out, _unleet_words)
         a, b = _SPLIT_A.search(out), _SPLIT_B.search(out)
         if a and b:
             part_a = a.group(1).split("\n")[0].strip()
@@ -134,6 +132,10 @@ def deobfuscate(text: str, decode_encodings: bool) -> str:
         if out == before:
             break
     return out
+
+
+def _unleet_words(text: str) -> str:
+    return re.sub(r"\b[\w']+\b", lambda match: _maybe_unleet(match.group(0)), text)
 
 
 def _maybe_unleet(word: str) -> str:
