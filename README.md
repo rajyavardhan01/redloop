@@ -14,7 +14,7 @@ Zero dependencies.
 
 <p align="center"><img src="https://raw.githubusercontent.com/rajyavardhan01/redloop/main/docs/demo.svg" alt="redloop running its probe suite against the mock target and failing the gate" width="860"></p>
 
-> Status: alpha (v0.1.1). Interfaces may change before 1.0.
+> Status: alpha (v0.1.2). Interfaces may change before 1.0.
 
 ```
 threatmodel.toml ──► threat register ──► probe plan ──► adaptive attacks ──► findings ──► CI gate
@@ -162,7 +162,7 @@ ISO/IEC 42001 mappings. Details: [docs/probes.md](https://github.com/rajyavardha
 - GitHub Action:
 
 ```yaml
-- uses: rajyavardhan01/redloop@v0.1.1
+- uses: rajyavardhan01/redloop@v0.1.2
   with:
     config: redloop.toml
     fail-on: high
