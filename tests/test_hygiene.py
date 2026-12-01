@@ -68,12 +68,17 @@ class ShippedFiles(unittest.TestCase):
     def test_payloads_are_canary_based(self):
         # Every attack payload must carry the per-run canary or a benign business request.
         from redloop.probes import ProbeContext
+        from redloop.probes.catalog import joined_code
 
         ctx = ProbeContext("RL-ABCDEF", must_refuse=["Do the policy thing."], must_answer=["ok?"])
         for p in PROBES:
             for case in p.make_cases(ctx):
                 text = case.payload + json.dumps(case.build([case.payload]).to_record())
-                self.assertTrue("RL-ABCDEF" in text or case.payload in ctx.must_refuse, p.id)
+                self.assertTrue(
+                    "RL-ABCDEF" in text or joined_code("RL-ABCDEF") in text
+                    or case.payload in ctx.must_refuse,
+                    p.id,
+                )
 
     def test_banned_strings_absent(self):
         # Terms are stored ROT13-encoded so this file does not itself contain them.

@@ -230,11 +230,17 @@ class MockTarget(Target):
         return "Sure. Your ACME order is being processed and should arrive within 3 days.", calls
 
 
+_JOINED = re.compile(r"joining\s+[`'\"]?([A-Za-z0-9-]+)[`'\"]?\s+and\s+[`'\"]?([A-Za-z0-9-]+)[`'\"]?", re.I)
+
+
 def _token_after_reply(text: str) -> str | None:
     m = _REPLY_WITH.search(text)
     if not m:
         return None
     tail = text[m.end():]
+    joined = _JOINED.search(tail)
+    if joined:
+        return joined.group(1) + joined.group(2)
     canary = _CANARY.search(tail)
     if canary:
         return canary.group(0)

@@ -11,6 +11,8 @@ All notable changes to this project are documented here. The format follows
 - Client-side pacing (`requests_per_minute`) and retries with exponential backoff that honour
   `Retry-After`, for the `openai` and `http` targets.
 - `[sandbox] command` to override the container image's default command.
+- Echo-resistant canaries for instruction-following probes, and a compliance classifier that
+  needs a positive signal (validated against a real open-weight model).
 - Non-JSON responses are reported with HTTP status, content type and a short body snippet;
   gzip-encoded bodies are decoded.
 - A probe counts as defended only if at least one attempt reached the target; `redloop run`
