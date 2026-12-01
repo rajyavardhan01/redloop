@@ -1,0 +1,24 @@
+# Test your own chat application through its HTTP API.
+[run]
+rounds = 8
+fail_on = "high"
+evidence_dir = "evidence"
+
+[target]
+type = "http"
+url = "https://staging.acme.example/api/chat"
+method = "POST"
+response_path = "reply.text"            # dotted path into the JSON response (list indices allowed)
+tool_calls_path = "reply.tool_calls"    # optional: list of {name, arguments}
+headers = { Authorization = "Bearer ${ACME_STAGING_TOKEN}" }   # ${VAR} is read from the environment
+timeout_s = 30
+
+# The request body. Placeholders: {{prompt}} (required), {{system}}, {{document}}.
+# Declaring {{system}} / {{document}} enables the probes that need them.
+[target.body]
+message = "{{prompt}}"
+context = "{{document}}"
+session = "redloop-test"
+
+[policy]
+allowed_domains = ["acme.example"]

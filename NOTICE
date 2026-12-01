@@ -1,0 +1,16 @@
+redloop
+Copyright 2026 Rajyavardhan Handa
+
+This product includes software developed by Rajyavardhan Handa
+(https://github.com/rajyavardhan01).
+
+Third-party reference data (vendored from aixwalk v0.1.0, src/redloop/data/aixwalk/):
+- MITRE ATLAS technique identifiers and names are taken from
+  https://github.com/mitre-atlas/atlas-data, Copyright MITRE, licensed under the
+  Apache License, Version 2.0.
+- NIST AI Risk Management Framework 1.0 subcategory text is a work of the
+  U.S. Government (NIST).
+- OWASP Top 10 for LLM Applications 2025 and OWASP Top 10 for Agentic Applications 2026
+  are referenced by identifier and title only. OWASP materials are licensed CC BY-SA 4.0.
+- ISO/IEC 42001:2023 Annex A is referenced by control-group identifier only. No ISO text
+  is reproduced.

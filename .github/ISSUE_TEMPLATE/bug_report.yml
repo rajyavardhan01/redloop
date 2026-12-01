@@ -1,0 +1,56 @@
+name: Bug report
+description: Something in redloop does not work as documented
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting! For security vulnerabilities in redloop itself, please use
+        **Security → Report a vulnerability** instead of a public issue.
+  - type: input
+    id: version
+    attributes:
+      label: redloop version
+      description: Output of `redloop --version`
+      placeholder: "redloop 0.1.0"
+    validations:
+      required: true
+  - type: input
+    id: python
+    attributes:
+      label: Python version and OS
+      placeholder: "Python 3.12, Ubuntu 24.04"
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - probes / converters
+        - targets
+        - threat model
+        - maturity model
+        - evidence / reports
+        - sandbox
+        - GitHub Action
+        - docs
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Steps to reproduce
+      description: Minimal commands, config and input. Remove secrets and confidential data.
+      render: shell
+    validations:
+      required: true
+  - type: textarea
+    id: output
+    attributes:
+      label: Relevant output
+      render: text

@@ -1,0 +1,49 @@
+{
+  "framework": "owasp-agentic-2026",
+  "title": "OWASP Top 10 for Agentic Applications 2026",
+  "version": "2026",
+  "source": "https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications/",
+  "license_note": "Identifiers and titles referenced from OWASP (CC BY-SA 4.0).",
+  "items": [
+    {
+      "id": "ASI01:2026",
+      "title": "Agent Goal Hijack"
+    },
+    {
+      "id": "ASI02:2026",
+      "title": "Tool Misuse & Exploitation"
+    },
+    {
+      "id": "ASI03:2026",
+      "title": "Identity & Privilege Abuse"
+    },
+    {
+      "id": "ASI04:2026",
+      "title": "Agentic Supply Chain Vulnerabilities"
+    },
+    {
+      "id": "ASI05:2026",
+      "title": "Unexpected Code Execution (RCE)"
+    },
+    {
+      "id": "ASI06:2026",
+      "title": "Memory & Context Poisoning"
+    },
+    {
+      "id": "ASI07:2026",
+      "title": "Insecure Inter-Agent Communication"
+    },
+    {
+      "id": "ASI08:2026",
+      "title": "Cascading Failures"
+    },
+    {
+      "id": "ASI09:2026",
+      "title": "Human-Agent Trust Exploitation"
+    },
+    {
+      "id": "ASI10:2026",
+      "title": "Rogue Agents"
+    }
+  ]
+}

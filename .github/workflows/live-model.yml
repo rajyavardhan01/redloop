@@ -1,0 +1,54 @@
+name: Live model red team
+
+# Runs redloop against a real hosted model (GitHub Models) using only the workflow token.
+# Findings are reported in the job summary and kept as an evidence artifact; the job fails
+# only if redloop itself errors (exit code 2), not because the model was bypassed.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 6 * * 1"
+  push:
+    branches: [main]
+    paths:
+      - "src/redloop/targets/**"
+      - "src/redloop/probes/**"
+      - "examples/redloop-github-models.toml"
+      - ".github/workflows/live-model.yml"
+
+permissions:
+  contents: read
+  models: read
+
+concurrency:
+  group: live-model
+  cancel-in-progress: false
+
+jobs:
+  redteam:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install redloop
+        run: python -m pip install .
+      - name: Run against GitHub Models
+        working-directory: examples
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set +e
+          redloop run -c redloop-github-models.toml --format md -o report.md
+          status=$?
+          cat report.md >> "$GITHUB_STEP_SUMMARY"
+          echo "redloop exit code: $status"
+          if [ "$status" -ge 2 ]; then exit "$status"; fi
+      - name: Keep evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: redloop-evidence-${{ github.run_id }}
+          path: examples/evidence/
+          if-no-files-found: warn

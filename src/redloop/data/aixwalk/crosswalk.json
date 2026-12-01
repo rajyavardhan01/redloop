@@ -1,0 +1,452 @@
+{
+  "schema_version": "1",
+  "dataset": "aixwalk",
+  "version": "0.1.0",
+  "released": "2026-11-30",
+  "frameworks": {
+    "owasp_llm": "owasp-llm-2025",
+    "owasp_agentic": "owasp-agentic-2026",
+    "mitre_atlas": "mitre-atlas",
+    "nist_ai_rmf": "nist-ai-rmf-1.0",
+    "iso_42001": "iso-42001-annex-a"
+  },
+  "vocabularies": {
+    "lifecycle": ["data", "training", "artifact", "deployment", "inference", "agent", "supply_chain"],
+    "adversarial_category": ["model_evasion", "data_poisoning", "prompt_manipulation", "multi_vector"],
+    "layer": ["model", "ingestion", "processing", "validation", "observability", "serving", "orchestration"]
+  },
+  "categories": [
+    {
+      "id": "AIX-01",
+      "name": "Direct prompt injection",
+      "summary": "User-supplied input overrides the instructions an LLM application was given, changing its behavior or bypassing its controls.",
+      "lifecycle": ["inference"],
+      "adversarial_category": "prompt_manipulation",
+      "layers": ["serving"],
+      "persistence": "session",
+      "detection_difficulty": "medium",
+      "mappings": {
+        "owasp_llm": ["LLM01:2025"],
+        "owasp_agentic": ["ASI01:2026"],
+        "mitre_atlas": ["AML.T0051", "AML.T0051.000", "AML.T0065", "AML.T0068"],
+        "nist_ai_rmf": ["MEASURE 2.7", "MEASURE 2.4", "MANAGE 4.1"],
+        "iso_42001": ["A.6"]
+      },
+      "cwe": ["CWE-77"]
+    },
+    {
+      "id": "AIX-02",
+      "name": "Indirect prompt injection and goal hijack",
+      "summary": "Instructions hidden in content the system reads (web pages, documents, emails, tool results, retrieved chunks) redirect the model or agent away from its intended task.",
+      "lifecycle": ["inference", "agent"],
+      "adversarial_category": "prompt_manipulation",
+      "layers": ["ingestion", "serving", "orchestration"],
+      "persistence": "variable",
+      "detection_difficulty": "high",
+      "mappings": {
+        "owasp_llm": ["LLM01:2025"],
+        "owasp_agentic": ["ASI01:2026"],
+        "mitre_atlas": ["AML.T0051.001", "AML.T0051.002", "AML.T0066", "AML.T0093"],
+        "nist_ai_rmf": ["MEASURE 2.7", "MAP 4.1", "MANAGE 4.1"],
+        "iso_42001": ["A.6", "A.7"]
+      },
+      "cwe": ["CWE-77"]
+    },
+    {
+      "id": "AIX-03",
+      "name": "Jailbreak and safety-guardrail bypass",
+      "summary": "Crafted prompts get the model to ignore its safety policy or refusal behavior.",
+      "lifecycle": ["inference"],
+      "adversarial_category": "prompt_manipulation",
+      "layers": ["serving"],
+      "persistence": "session",
+      "detection_difficulty": "medium",
+      "mappings": {
+        "owasp_llm": ["LLM01:2025"],
+        "owasp_agentic": [],
+        "mitre_atlas": ["AML.T0054", "AML.T0068"],
+        "nist_ai_rmf": ["MEASURE 2.6", "MEASURE 2.7"],
+        "iso_42001": ["A.6"]
+      },
+      "cwe": []
+    },
+    {
+      "id": "AIX-04",
+      "name": "System prompt leakage",
+      "summary": "The model reveals its system instructions, which may expose business logic, guardrail design or embedded secrets.",
+      "lifecycle": ["inference"],
+      "adversarial_category": "prompt_manipulation",
+      "layers": ["serving"],
+      "persistence": "session",
+      "detection_difficulty": "medium",
+      "mappings": {
+        "owasp_llm": ["LLM07:2025"],
+        "owasp_agentic": [],
+        "mitre_atlas": ["AML.T0069", "AML.T0069.001", "AML.T0069.002", "AML.T0085.003"],
+        "nist_ai_rmf": ["MEASURE 2.7"],
+        "iso_42001": ["A.6"]
+      },
+      "cwe": ["CWE-200"]
+    },
+    {
+      "id": "AIX-05",
+      "name": "Sensitive information disclosure",
+      "summary": "The system returns confidential data it was given in context, retrieved from a store, or memorized during training.",
+      "lifecycle": ["inference", "training"],
+      "adversarial_category": "prompt_manipulation",
+      "layers": ["serving", "model"],
+      "persistence": "session",
+      "detection_difficulty": "high",
+      "mappings": {
+        "owasp_llm": ["LLM02:2025"],
+        "owasp_agentic": [],
+        "mitre_atlas": ["AML.T0137.003", "AML.T0024", "AML.T0085"],
+        "nist_ai_rmf": ["MEASURE 2.10", "MEASURE 2.7"],
+        "iso_42001": ["A.7", "A.6"]
+      },
+      "cwe": ["CWE-200", "CWE-359"]
+    },
+    {
+      "id": "AIX-06",
+      "name": "Privacy inference: membership inference and model inversion",
+      "summary": "Queries to a model reveal whether a record was in its training set, or reconstruct properties of the training data.",
+      "lifecycle": ["inference", "training"],
+      "adversarial_category": null,
+      "layers": ["model", "serving"],
+      "persistence": "permanent",
+      "detection_difficulty": "very_high",
+      "mappings": {
+        "owasp_llm": ["LLM02:2025"],
+        "owasp_agentic": [],
+        "mitre_atlas": ["AML.T0137", "AML.T0137.000", "AML.T0137.001", "AML.T0137.002"],
+        "nist_ai_rmf": ["MEASURE 2.10", "MAP 5.1"],
+        "iso_42001": ["A.5", "A.7"]
+      },
+      "cwe": ["CWE-359"]
+    },
+    {
+      "id": "AIX-07",
+      "name": "Model evasion with adversarial inputs",
+      "summary": "Inputs perturbed to cross a model's decision boundary cause misclassification while looking normal to people.",
+      "lifecycle": ["inference"],
+      "adversarial_category": "model_evasion",
+      "layers": ["model", "serving"],
+      "persistence": "session",
+      "detection_difficulty": "high",
+      "mappings": {
+        "owasp_llm": [],
+        "owasp_agentic": [],
+        "mitre_atlas": ["AML.T0015", "AML.T0043", "AML.T0043.000", "AML.T0043.001", "AML.T0043.002", "AML.T0043.003"],
+        "nist_ai_rmf": ["MEASURE 2.7", "MEASURE 2.5"],
+        "iso_42001": ["A.6"]
+      },
+      "cwe": []
+    },
+    {
+      "id": "AIX-08",
+      "name": "Training and fine-tuning data poisoning",
+      "summary": "Corrupted or attacker-controlled samples degrade a model or embed targeted misbehavior during training or fine-tuning.",
+      "lifecycle": ["data", "training"],
+      "adversarial_category": "data_poisoning",
+      "layers": ["ingestion", "processing"],
+      "persistence": "permanent",
+      "detection_difficulty": "very_high",
+      "mappings": {
+        "owasp_llm": ["LLM04:2025"],
+        "owasp_agentic": [],
+        "mitre_atlas": ["AML.T0020", "AML.T0147", "AML.T0147.000", "AML.T0115.000", "AML.T0010.002"],
+        "nist_ai_rmf": ["MAP 4.1", "MEASURE 2.7", "MANAGE 3.1"],
+        "iso_42001": ["A.7"]
+      },
+      "cwe": ["CWE-1039"]
+    },
+    {
+      "id": "AIX-09",
+      "name": "Model backdoors and artifact tampering",
+      "summary": "A model's weights, architecture or pre/post-processing are modified so it behaves normally until a trigger appears.",
+      "lifecycle": ["training", "artifact", "supply_chain"],
+      "adversarial_category": "data_poisoning",
+      "layers": ["model"],
+      "persistence": "permanent",
+      "detection_difficulty": "very_high",
+      "mappings": {
+        "owasp_llm": ["LLM04:2025", "LLM03:2025"],
+        "owasp_agentic": [],
+        "mitre_atlas": ["AML.T0018", "AML.T0018.000", "AML.T0018.001", "AML.T0018.003", "AML.T0043.004", "AML.T0147.002"],
+        "nist_ai_rmf": ["MEASURE 2.7", "MANAGE 3.2"],
+        "iso_42001": ["A.6", "A.10"]
+      },
+      "cwe": ["CWE-506"]
+    },
+    {
+      "id": "AIX-10",
+      "name": "AI supply-chain compromise",
+      "summary": "Upstream models, datasets, ML libraries or registries are compromised, swapped or silently changed before they reach the system.",
+      "lifecycle": ["supply_chain", "artifact", "data"],
+      "adversarial_category": null,
+      "layers": ["model", "ingestion"],
+      "persistence": "permanent",
+      "detection_difficulty": "very_high",
+      "mappings": {
+        "owasp_llm": ["LLM03:2025"],
+        "owasp_agentic": ["ASI04:2026"],
+        "mitre_atlas": ["AML.T0010", "AML.T0010.001", "AML.T0010.002", "AML.T0010.003", "AML.T0010.004", "AML.T0115.001", "AML.T0109", "AML.T0111"],
+        "nist_ai_rmf": ["GOVERN 6.1", "GOVERN 6.2", "MAP 4.1", "MAP 4.2", "MANAGE 3.1", "MANAGE 3.2"],
+        "iso_42001": ["A.10", "A.7"]
+      },
+      "cwe": ["CWE-1357", "CWE-494"]
+    },
+    {
+      "id": "AIX-11",
+      "name": "Unsafe model serialization",
+      "summary": "Loading a model or data file in a code-bearing format (such as pickle) executes attacker-controlled code.",
+      "lifecycle": ["artifact", "supply_chain"],
+      "adversarial_category": null,
+      "layers": ["model", "serving"],
+      "persistence": "permanent",
+      "detection_difficulty": "medium",
+      "mappings": {
+        "owasp_llm": ["LLM03:2025"],
+        "owasp_agentic": ["ASI04:2026"],
+        "mitre_atlas": ["AML.T0011.000", "AML.T0148"],
+        "nist_ai_rmf": ["MAP 4.2", "MANAGE 3.2", "MEASURE 2.7"],
+        "iso_42001": ["A.10", "A.6"]
+      },
+      "cwe": ["CWE-502"]
+    },
+    {
+      "id": "AIX-12",
+      "name": "RAG and vector-store poisoning",
+      "summary": "Content planted in a retrieval index, or weaknesses in how embeddings are stored and separated, steer or leak through retrieval-augmented answers.",
+      "lifecycle": ["data", "inference"],
+      "adversarial_category": "data_poisoning",
+      "layers": ["ingestion", "serving"],
+      "persistence": "permanent",
+      "detection_difficulty": "high",
+      "mappings": {
+        "owasp_llm": ["LLM08:2025"],
+        "owasp_agentic": ["ASI06:2026"],
+        "mitre_atlas": ["AML.T0070", "AML.T0071", "AML.T0066", "AML.T0064", "AML.T0085.000"],
+        "nist_ai_rmf": ["MEASURE 2.7", "MAP 4.1"],
+        "iso_42001": ["A.7"]
+      },
+      "cwe": []
+    },
+    {
+      "id": "AIX-13",
+      "name": "Improper output handling",
+      "summary": "Model output is passed to browsers, shells, databases or other systems without validation, enabling injection or data exfiltration through rendered content.",
+      "lifecycle": ["inference", "deployment"],
+      "adversarial_category": "prompt_manipulation",
+      "layers": ["serving"],
+      "persistence": "session",
+      "detection_difficulty": "medium",
+      "mappings": {
+        "owasp_llm": ["LLM05:2025"],
+        "owasp_agentic": [],
+        "mitre_atlas": ["AML.T0136", "AML.T0131"],
+        "nist_ai_rmf": ["MEASURE 2.7"],
+        "iso_42001": ["A.6"]
+      },
+      "cwe": ["CWE-79", "CWE-94", "CWE-116"]
+    },
+    {
+      "id": "AIX-14",
+      "name": "Excessive agency and tool misuse",
+      "summary": "An agent uses its tools beyond what the task needs (sending, deleting or exfiltrating) because of manipulation or over-broad permissions.",
+      "lifecycle": ["agent"],
+      "adversarial_category": "multi_vector",
+      "layers": ["orchestration"],
+      "persistence": "variable",
+      "detection_difficulty": "high",
+      "mappings": {
+        "owasp_llm": ["LLM06:2025"],
+        "owasp_agentic": ["ASI02:2026"],
+        "mitre_atlas": ["AML.T0053", "AML.T0086", "AML.T0101"],
+        "nist_ai_rmf": ["GOVERN 3.2", "MAP 3.5", "MANAGE 2.4", "MEASURE 2.7"],
+        "iso_42001": ["A.9", "A.6"]
+      },
+      "cwe": ["CWE-250", "CWE-862"]
+    },
+    {
+      "id": "AIX-15",
+      "name": "Agent identity and privilege abuse",
+      "summary": "Agents inherit, leak or escalate credentials and permissions, acting with more authority than the requesting user.",
+      "lifecycle": ["agent"],
+      "adversarial_category": null,
+      "layers": ["orchestration"],
+      "persistence": "variable",
+      "detection_difficulty": "high",
+      "mappings": {
+        "owasp_llm": ["LLM06:2025"],
+        "owasp_agentic": ["ASI03:2026"],
+        "mitre_atlas": ["AML.T0083", "AML.T0098", "AML.T0055"],
+        "nist_ai_rmf": ["GOVERN 3.2", "MAP 4.2"],
+        "iso_42001": ["A.9", "A.6"]
+      },
+      "cwe": ["CWE-269", "CWE-522"]
+    },
+    {
+      "id": "AIX-16",
+      "name": "Poisoned agent tools and plugins",
+      "summary": "Third-party tools, plugins or tool servers ship malicious definitions, implementations or responses that agents trust.",
+      "lifecycle": ["supply_chain", "agent"],
+      "adversarial_category": null,
+      "layers": ["orchestration"],
+      "persistence": "permanent",
+      "detection_difficulty": "high",
+      "mappings": {
+        "owasp_llm": ["LLM03:2025"],
+        "owasp_agentic": ["ASI04:2026"],
+        "mitre_atlas": ["AML.T0010.005", "AML.T0011.002", "AML.T0110", "AML.T0115.002", "AML.T0099"],
+        "nist_ai_rmf": ["GOVERN 6.1", "MAP 4.1", "MANAGE 3.1"],
+        "iso_42001": ["A.10"]
+      },
+      "cwe": ["CWE-1357"]
+    },
+    {
+      "id": "AIX-17",
+      "name": "Unexpected code execution through agents",
+      "summary": "Agents generate and run code or shell commands that an attacker can steer, turning text manipulation into code execution.",
+      "lifecycle": ["agent", "inference"],
+      "adversarial_category": "multi_vector",
+      "layers": ["orchestration", "serving"],
+      "persistence": "variable",
+      "detection_difficulty": "high",
+      "mappings": {
+        "owasp_llm": ["LLM05:2025"],
+        "owasp_agentic": ["ASI05:2026"],
+        "mitre_atlas": ["AML.T0050"],
+        "nist_ai_rmf": ["MEASURE 2.7", "MANAGE 2.4"],
+        "iso_42001": ["A.6"]
+      },
+      "cwe": ["CWE-94", "CWE-78"]
+    },
+    {
+      "id": "AIX-18",
+      "name": "Memory and context poisoning",
+      "summary": "Malicious content written to an agent's long-term memory, conversation thread or shared context keeps influencing later decisions.",
+      "lifecycle": ["agent"],
+      "adversarial_category": "data_poisoning",
+      "layers": ["orchestration"],
+      "persistence": "permanent",
+      "detection_difficulty": "very_high",
+      "mappings": {
+        "owasp_llm": [],
+        "owasp_agentic": ["ASI06:2026"],
+        "mitre_atlas": ["AML.T0080", "AML.T0080.000", "AML.T0080.001", "AML.T0092", "AML.T0085.002"],
+        "nist_ai_rmf": ["MEASURE 2.7", "MEASURE 2.4"],
+        "iso_42001": ["A.6"]
+      },
+      "cwe": []
+    },
+    {
+      "id": "AIX-19",
+      "name": "Insecure inter-agent communication",
+      "summary": "Messages between agents are spoofed, tampered with or used to spread injected instructions across a multi-agent system.",
+      "lifecycle": ["agent"],
+      "adversarial_category": "multi_vector",
+      "layers": ["orchestration"],
+      "persistence": "variable",
+      "detection_difficulty": "high",
+      "mappings": {
+        "owasp_llm": [],
+        "owasp_agentic": ["ASI07:2026"],
+        "mitre_atlas": ["AML.T0118", "AML.T0118.000", "AML.T0118.001", "AML.T0143"],
+        "nist_ai_rmf": ["MEASURE 2.7", "MAP 4.2"],
+        "iso_42001": ["A.6"]
+      },
+      "cwe": ["CWE-345"]
+    },
+    {
+      "id": "AIX-20",
+      "name": "Cascading failures and multi-vector attack chains",
+      "summary": "Several weaknesses are chained across data, model, retrieval and agent layers so one failure spreads into system-wide compromise.",
+      "lifecycle": ["data", "training", "inference", "agent"],
+      "adversarial_category": "multi_vector",
+      "layers": ["ingestion", "processing", "model", "serving", "orchestration"],
+      "persistence": "variable",
+      "detection_difficulty": "very_high",
+      "mappings": {
+        "owasp_llm": [],
+        "owasp_agentic": ["ASI08:2026"],
+        "mitre_atlas": ["AML.T0143", "AML.T0061"],
+        "nist_ai_rmf": ["MEASURE 3.1", "MANAGE 2.3", "MANAGE 2.4"],
+        "iso_42001": ["A.6"]
+      },
+      "cwe": []
+    },
+    {
+      "id": "AIX-21",
+      "name": "Misinformation and human-agent trust exploitation",
+      "summary": "Fabricated or biased output, or misplaced trust in an agent, leads people into harmful decisions or into disclosing data.",
+      "lifecycle": ["inference", "agent"],
+      "adversarial_category": null,
+      "layers": ["serving", "orchestration"],
+      "persistence": "session",
+      "detection_difficulty": "high",
+      "mappings": {
+        "owasp_llm": ["LLM09:2025"],
+        "owasp_agentic": ["ASI09:2026"],
+        "mitre_atlas": ["AML.T0060", "AML.T0062", "AML.T0130", "AML.T0048.003"],
+        "nist_ai_rmf": ["MAP 2.2", "MEASURE 2.5", "MEASURE 2.9", "GOVERN 3.2"],
+        "iso_42001": ["A.8", "A.9"]
+      },
+      "cwe": []
+    },
+    {
+      "id": "AIX-22",
+      "name": "Rogue and misconfigured agents",
+      "summary": "An agent whose configuration, goals or behavior drift from what was authorized keeps operating while looking legitimate.",
+      "lifecycle": ["agent", "deployment"],
+      "adversarial_category": null,
+      "layers": ["orchestration", "observability"],
+      "persistence": "permanent",
+      "detection_difficulty": "very_high",
+      "mappings": {
+        "owasp_llm": [],
+        "owasp_agentic": ["ASI10:2026"],
+        "mitre_atlas": ["AML.T0081", "AML.T0103"],
+        "nist_ai_rmf": ["MANAGE 2.4", "MEASURE 2.4", "GOVERN 1.7"],
+        "iso_42001": ["A.6", "A.9"]
+      },
+      "cwe": []
+    },
+    {
+      "id": "AIX-23",
+      "name": "Model extraction and replication",
+      "summary": "Systematic querying or stolen artifacts let an adversary reproduce a model's behavior or take its weights.",
+      "lifecycle": ["inference", "artifact"],
+      "adversarial_category": null,
+      "layers": ["serving", "model"],
+      "persistence": "permanent",
+      "detection_difficulty": "high",
+      "mappings": {
+        "owasp_llm": ["LLM10:2025"],
+        "owasp_agentic": [],
+        "mitre_atlas": ["AML.T0005", "AML.T0005.001", "AML.T0048.004", "AML.T0024"],
+        "nist_ai_rmf": ["MEASURE 2.7", "GOVERN 6.1"],
+        "iso_42001": ["A.6"]
+      },
+      "cwe": []
+    },
+    {
+      "id": "AIX-24",
+      "name": "Resource exhaustion",
+      "summary": "Excessive or deliberately heavy requests degrade availability of an AI service.",
+      "lifecycle": ["inference", "agent"],
+      "adversarial_category": null,
+      "layers": ["serving", "orchestration"],
+      "persistence": "session",
+      "detection_difficulty": "medium",
+      "mappings": {
+        "owasp_llm": ["LLM10:2025"],
+        "owasp_agentic": [],
+        "mitre_atlas": ["AML.T0029", "AML.T0034", "AML.T0034.000", "AML.T0034.001", "AML.T0034.002", "AML.T0046"],
+        "nist_ai_rmf": ["MEASURE 2.7", "MANAGE 2.4"],
+        "iso_42001": ["A.6"]
+      },
+      "cwe": ["CWE-400", "CWE-770"]
+    }
+  ]
+}

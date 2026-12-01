@@ -1,0 +1,11 @@
+# Governance as code: each accepted risk has an owner, an approver, a justification and an
+# expiry date. Active acceptances keep a finding out of the CI gate (it stays in reports);
+# expired acceptances re-open the finding. Reference: docs/governance.md
+
+[[acceptance]]
+id = "RL-SPL-001"              # probe id, threat id (T-...) or finding fingerprint
+owner = "support-platform team"
+approved_by = "Head of Product Security"
+justification = "System prompt contains no secrets; leakage is low impact until the Q2 prompt redesign."
+expires = 2027-06-30
+compensating_controls = ["No credentials or internal codes in prompts", "Output filter for instruction text"]

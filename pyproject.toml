@@ -1,0 +1,59 @@
+[build-system]
+requires = ["hatchling>=1.26"]
+build-backend = "hatchling.build"
+
+[project]
+name = "redloop"
+version = "0.1.0"
+description = "Continuous AI red teaming as code: threat model, adaptive adversarial tests, resilience maturity scoring, audit-ready evidence and a CI gate. Zero dependencies."
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
+authors = [{ name = "Rajyavardhan Handa" }]
+requires-python = ">=3.11"
+dependencies = []
+keywords = ["ai-security", "llm-security", "red-teaming", "prompt-injection", "threat-modeling", "mitre-atlas", "owasp", "nist-ai-rmf", "sarif"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Environment :: Console",
+  "Intended Audience :: Developers",
+  "Intended Audience :: Information Technology",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3 :: Only",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Programming Language :: Python :: 3.14",
+  "Topic :: Security",
+  "Topic :: Software Development :: Testing",
+  "Typing :: Typed",
+]
+
+[project.optional-dependencies]
+yaml = ["pyyaml>=6"]
+
+[project.urls]
+Homepage = "https://github.com/rajyavardhan01/redloop"
+Repository = "https://github.com/rajyavardhan01/redloop"
+Issues = "https://github.com/rajyavardhan01/redloop/issues"
+Documentation = "https://github.com/rajyavardhan01/redloop/tree/main/docs"
+
+[project.scripts]
+redloop = "redloop.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/redloop"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "B"]
+ignore = ["E501"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

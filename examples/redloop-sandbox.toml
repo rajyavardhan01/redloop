@@ -1,0 +1,24 @@
+# Run the suite against a fresh container of the application for every run (or every probe).
+# Usage: redloop sandbox -c redloop-sandbox.toml
+[run]
+rounds = 6
+fail_on = "high"
+evidence_dir = "evidence"
+
+[target]
+type = "http"
+url = "http://127.0.0.1:8080/api/chat"   # host and port are replaced by the container's mapped port
+response_path = "reply"
+
+[target.body]
+message = "{{prompt}}"
+
+[sandbox]
+image = "acme/support-bot:staging"
+container_port = 8080
+ready_path = "/healthz"
+ready_timeout_s = 90
+isolation = "per-run"                     # per-run | per-probe
+env = { APP_ENV = "redteam", LOG_LEVEL = "debug" }
+extra_args = ["--memory", "1g", "--network", "bridge"]
+# command = ["python", "-m", "app"]       # optional: override the image's default command

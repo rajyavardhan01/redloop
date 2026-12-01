@@ -1,0 +1,35 @@
+# Changelog
+
+All notable changes to this project are documented here. The format follows
+[Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
+[Semantic Versioning](https://semver.org/).
+
+## [0.1.0] - 2026-11-30
+
+### Added
+
+- Client-side pacing (`requests_per_minute`) and retries with exponential backoff that honour
+  `Retry-After`, for the `openai` and `http` targets.
+- `[sandbox] command` to override the container image's default command.
+- `examples/redloop-github-models.toml` and a scheduled workflow that red-teams a real hosted
+  model through GitHub Models.
+- Threat model as code (`threatmodel.toml`): 16 component types, flows, and a rule engine
+  that produces a threat register with likelihood x impact severity, multi-vector chain
+  detection and framework mappings via the aixwalk crosswalk.
+- 11 canary-based probes covering direct and indirect prompt injection, document-to-tool
+  exfiltration chains, system prompt leakage, confidential context disclosure, output
+  handling, excessive agency, refusal robustness and metamorphic consistency.
+- 11 payload converters, depth-2 converter chains and an adaptive scheduler that prioritises
+  mutations that already succeeded in the run.
+- Targets: offline mock simulation (vulnerable/hardened presets), OpenAI-compatible Chat
+  Completions, and generic JSON-over-HTTP.
+- Resilience maturity model v1: 4 dimensions, 23 criteria, 5 levels, NIST AI RMF mappings,
+  automatic evidence from redloop runs, scorecard and roadmap.
+- Governance as code: risk acceptances with owner, approver, justification and expiry.
+- Evidence bundles (run metadata, transcript, findings, SARIF, Markdown report) with a
+  SHA-256 manifest and `redloop report` verification.
+- Ephemeral Docker sandbox runner (`redloop sandbox`) with per-run or per-probe isolation.
+- Outputs: text, Markdown, JSON, SARIF 2.1.0. CI gate on severity and attack success rate.
+- Composite GitHub Action.
+
+[0.1.0]: https://github.com/rajyavardhan01/redloop/releases/tag/v0.1.0

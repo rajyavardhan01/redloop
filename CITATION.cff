@@ -1,0 +1,43 @@
+cff-version: 1.2.0
+message: "If you use redloop in research or assessments, please cite it as below."
+type: software
+title: "redloop: continuous AI red teaming as code"
+version: 0.1.0
+date-released: 2026-11-30
+license: Apache-2.0
+repository-code: "https://github.com/rajyavardhan01/redloop"
+keywords:
+  - AI security
+  - red teaming
+  - adversarial simulation
+  - resilience engineering
+  - continuous validation
+authors:
+  - family-names: Handa
+    given-names: Rajyavardhan
+    orcid: "https://orcid.org/0000-0002-5247-7880"
+references:
+  - type: article
+    title: "Adversarial Simulation and Resilience Engineering for Enterprise AI Systems"
+    authors:
+      - family-names: Handa
+        given-names: Rajyavardhan
+    journal: "International Journal of Computational and Experimental Science and Engineering"
+    volume: 11
+    issue: 4
+    start: 9288
+    end: 9294
+    year: 2025
+    doi: 10.22399/ijcesen.4413
+  - type: article
+    title: "AI-Driven Zero-Day Simulation: Predictive Offensive Modeling for Emerging Vulnerabilities"
+    authors:
+      - family-names: Handa
+        given-names: Rajyavardhan
+    journal: "Journal of Information Systems Engineering and Management"
+    volume: 10
+    issue: 62s
+    start: 941
+    end: 951
+    year: 2025
+    doi: 10.52783/jisem.v10i62s.13722

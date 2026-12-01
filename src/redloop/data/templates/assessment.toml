@@ -1,0 +1,41 @@
+# Resilience maturity self-assessment. Levels: 1 Initial, 2 Repeatable, 3 Defined,
+# 4 Measured, 5 Adaptive. Criteria and level descriptors: docs/maturity-model.md
+# redloop evidence bundles can raise a criterion to the level they prove (never lower it).
+
+[assessment]
+organization = "ACME (example)"
+system = "acme-support-agent"
+assessor = "AI security team"
+target_level = 3
+
+[evidence]
+dirs = ["evidence"]
+
+[answers]
+# Technical controls
+TC1 = 2
+TC2 = { level = 2, note = "keyword filter on user input only" }
+TC3 = 2
+TC4 = 3
+TC5 = 2
+TC6 = 2
+# Process maturity
+PR1 = 2
+PR2 = 2
+PR3 = 3
+PR4 = 3
+PR5 = 1
+PR6 = 2
+# Governance structures
+GV1 = 3
+GV2 = 2
+GV3 = 3
+GV4 = 2
+GV5 = 2
+GV6 = 1
+# Cultural factors
+CU1 = 2
+CU2 = 3
+CU3 = 2
+CU4 = 3
+CU5 = 2

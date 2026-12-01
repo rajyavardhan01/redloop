@@ -1,0 +1,48 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.12", "3.13", "3.14"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+          allow-prereleases: true
+      - name: Install tools
+        run: python -m pip install --upgrade pip ruff pytest
+      - name: Lint
+        run: ruff check .
+      - name: Test
+        run: pytest -q
+      - name: Demo (offline mock target)
+        run: |
+          PYTHONPATH=src python -m redloop run --target mock --preset hardened --max-asr 0
+          PYTHONPATH=src python -m redloop threats examples/threatmodel.toml
+
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install --upgrade pip build
+      - run: python -m build
+      - name: Install wheel and run
+        run: |
+          python -m pip install dist/*.whl
+          redloop probes
+          redloop run --target mock --preset hardened

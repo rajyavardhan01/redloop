@@ -1,0 +1,45 @@
+{
+  "framework": "iso-42001-annex-a",
+  "title": "ISO/IEC 42001:2023 Annex A reference control groups",
+  "version": "2023",
+  "source": "https://www.iso.org/standard/81230.html",
+  "license_note": "Group identifiers only, with short descriptive labels written for this project. ISO text is not reproduced.",
+  "items": [
+    {
+      "id": "A.2",
+      "title": "Policies related to AI"
+    },
+    {
+      "id": "A.3",
+      "title": "Internal organization"
+    },
+    {
+      "id": "A.4",
+      "title": "Resources for AI systems"
+    },
+    {
+      "id": "A.5",
+      "title": "Assessing impacts of AI systems"
+    },
+    {
+      "id": "A.6",
+      "title": "AI system life cycle"
+    },
+    {
+      "id": "A.7",
+      "title": "Data for AI systems"
+    },
+    {
+      "id": "A.8",
+      "title": "Information for interested parties"
+    },
+    {
+      "id": "A.9",
+      "title": "Use of AI systems"
+    },
+    {
+      "id": "A.10",
+      "title": "Third-party and customer relationships"
+    }
+  ]
+}

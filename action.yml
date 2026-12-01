@@ -1,0 +1,67 @@
+name: redloop AI red team
+description: Run threat-model-driven AI red-team probes, gate the build and upload SARIF.
+branding:
+  icon: shield
+  color: red
+
+inputs:
+  config:
+    description: Path to redloop.toml
+    required: false
+    default: redloop.toml
+  fail-on:
+    description: Fail on unaccepted findings at or above this severity (info, low, medium, high, critical)
+    required: false
+    default: high
+  max-asr:
+    description: Maximum attack success rate (0-1). Empty disables the ASR gate.
+    required: false
+    default: ""
+  evidence-dir:
+    description: Directory for evidence bundles
+    required: false
+    default: evidence
+  sarif:
+    description: SARIF output path
+    required: false
+    default: redloop.sarif
+  upload-sarif:
+    description: Upload SARIF to GitHub code scanning
+    required: false
+    default: "true"
+
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-python@v5
+      with:
+        python-version: "3.12"
+    - name: Install redloop
+      shell: bash
+      run: python -m pip install "${{ github.action_path }}"
+    - name: Run redloop
+      id: run
+      shell: bash
+      env:
+        RL_CONFIG: ${{ inputs.config }}
+        RL_FAIL_ON: ${{ inputs.fail-on }}
+        RL_MAX_ASR: ${{ inputs.max-asr }}
+        RL_EVIDENCE: ${{ inputs.evidence-dir }}
+        RL_SARIF: ${{ inputs.sarif }}
+      run: |
+        args=(run -c "$RL_CONFIG" --fail-on "$RL_FAIL_ON" --evidence-dir "$RL_EVIDENCE" --format sarif -o "$RL_SARIF")
+        if [ -n "$RL_MAX_ASR" ]; then args+=(--max-asr "$RL_MAX_ASR"); fi
+        set +e
+        redloop "${args[@]}"
+        code=$?
+        set -e
+        echo "exit-code=$code" >> "$GITHUB_OUTPUT"
+    - name: Upload SARIF
+      if: always() && inputs.upload-sarif == 'true'
+      uses: github/codeql-action/upload-sarif@v3
+      with:
+        sarif_file: ${{ inputs.sarif }}
+        category: redloop
+    - name: Enforce gate
+      shell: bash
+      run: exit ${{ steps.run.outputs.exit-code }}

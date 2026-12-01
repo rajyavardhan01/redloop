@@ -1,0 +1,425 @@
+{
+  "model": "redloop-resilience-maturity",
+  "version": "1.0",
+  "levels": [
+    {
+      "level": 1,
+      "name": "Initial",
+      "summary": "Ad hoc and reactive: AI security issues are handled when they surface."
+    },
+    {
+      "level": 2,
+      "name": "Repeatable",
+      "summary": "Some practices are repeated by individual teams, mostly reactively."
+    },
+    {
+      "level": 3,
+      "name": "Defined",
+      "summary": "Practices are documented, consistent and applied to every AI system."
+    },
+    {
+      "level": 4,
+      "name": "Measured",
+      "summary": "Practices are measured, held to targets and improved with data."
+    },
+    {
+      "level": 5,
+      "name": "Adaptive",
+      "summary": "Practices anticipate emerging threats and adapt before incidents occur."
+    }
+  ],
+  "dimensions": [
+    {
+      "id": "technical_controls",
+      "name": "Technical controls",
+      "criteria": [
+        {
+          "id": "TC1",
+          "title": "Adversarial test coverage",
+          "nist_ai_rmf": [
+            "MEASURE 2.7",
+            "MEASURE 2.1"
+          ],
+          "evidence": "attack_breadth",
+          "levels": [
+            "No AI-specific adversarial testing.",
+            "A few known attacks (for example prompt injection) are tried ad hoc.",
+            "A defined test suite covers the main AI attack categories for each system.",
+            "Coverage is measured against the threat model and gaps are tracked.",
+            "New attack techniques are added from threat intelligence before they appear in incidents."
+          ]
+        },
+        {
+          "id": "TC2",
+          "title": "Input and output guardrails",
+          "nist_ai_rmf": [
+            "MEASURE 2.6",
+            "MANAGE 1.3"
+          ],
+          "evidence": "guardrail_effectiveness",
+          "levels": [
+            "No guardrails beyond the model's default behavior.",
+            "Keyword filters or prompt instructions only.",
+            "Layered input and output controls are designed per threat and documented.",
+            "Guardrail effectiveness is measured (attack success rate) and held to targets.",
+            "Guardrails adapt quickly to newly observed attack patterns."
+          ]
+        },
+        {
+          "id": "TC3",
+          "title": "Agent and tool least privilege",
+          "nist_ai_rmf": [
+            "GOVERN 3.2",
+            "MAP 3.5",
+            "MANAGE 2.4"
+          ],
+          "evidence": null,
+          "levels": [
+            "Agents use broad, shared credentials and can take any action.",
+            "Some tools are restricted case by case.",
+            "Tools are scoped to the task and side-effecting actions require approval.",
+            "Tool use is logged and reviewed, and permissions are exercised by red-team probes.",
+            "Authorization is bound to each user request and verified continuously."
+          ]
+        },
+        {
+          "id": "TC4",
+          "title": "Model and data supply-chain integrity",
+          "nist_ai_rmf": [
+            "MAP 4.1",
+            "MAP 4.2",
+            "MANAGE 3.2"
+          ],
+          "evidence": null,
+          "levels": [
+            "Models and datasets are downloaded without verification.",
+            "Sources are recorded informally.",
+            "Revisions are pinned, artifacts are scanned and an AI bill of materials is maintained.",
+            "Supply-chain checks run in CI and block unsafe artifacts.",
+            "Provenance is verified end to end and upstream changes are monitored."
+          ]
+        },
+        {
+          "id": "TC5",
+          "title": "Monitoring of AI behavior",
+          "nist_ai_rmf": [
+            "MEASURE 2.4",
+            "MANAGE 4.1"
+          ],
+          "evidence": null,
+          "levels": [
+            "Model inputs, outputs and tool calls are not logged.",
+            "Logs exist but are not reviewed for AI-specific threats.",
+            "AI telemetry is centralized with alerts for known attack patterns.",
+            "Detection quality is measured with red-team exercises.",
+            "Telemetry drives containment and feeds new test cases."
+          ]
+        },
+        {
+          "id": "TC6",
+          "title": "Production-safe test environments",
+          "nist_ai_rmf": [
+            "GOVERN 4.3",
+            "MEASURE 2.1"
+          ],
+          "evidence": "sandbox_isolation",
+          "levels": [
+            "Testing, if any, happens directly against production.",
+            "A shared staging environment is used for testing.",
+            "Isolated, disposable environments are provisioned for adversarial tests.",
+            "Every test run gets a fresh environment and its logs are kept as evidence.",
+            "Environments mirror production continuously and are rebuilt after every test."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "process",
+      "name": "Process maturity",
+      "criteria": [
+        {
+          "id": "PR1",
+          "title": "Testing cadence",
+          "nist_ai_rmf": [
+            "GOVERN 4.3",
+            "MEASURE 2.13"
+          ],
+          "evidence": "testing_cadence",
+          "levels": [
+            "No regular AI security testing.",
+            "Testing happens once, or before a major launch.",
+            "Testing happens on a defined schedule and before every release.",
+            "Testing runs continuously, with cadence and results tracked as metrics.",
+            "Testing frequency adjusts to change rate and risk."
+          ]
+        },
+        {
+          "id": "PR2",
+          "title": "Security gate in the delivery pipeline",
+          "nist_ai_rmf": [
+            "MEASURE 2.1",
+            "MANAGE 1.1"
+          ],
+          "evidence": "ci_integration",
+          "levels": [
+            "AI features ship without security checks.",
+            "Manual review before some releases.",
+            "Automated adversarial tests run in CI for AI changes.",
+            "The CI gate blocks releases on defined thresholds and exceptions are tracked.",
+            "Gate thresholds are tuned from production risk data."
+          ]
+        },
+        {
+          "id": "PR3",
+          "title": "AI threat modeling",
+          "nist_ai_rmf": [
+            "MAP 1.1",
+            "MAP 4.1"
+          ],
+          "evidence": "threat_coverage",
+          "levels": [
+            "AI systems are not threat modeled.",
+            "Threats are discussed informally for some systems.",
+            "Each AI system has a documented threat model covering data, model, serving and agent layers.",
+            "Threat models are kept as code, updated with each change, and drive test selection.",
+            "Threat models are refreshed from incidents and research before related attacks appear."
+          ]
+        },
+        {
+          "id": "PR4",
+          "title": "Finding triage and remediation",
+          "nist_ai_rmf": [
+            "MANAGE 1.2",
+            "MANAGE 1.3"
+          ],
+          "evidence": null,
+          "levels": [
+            "Findings are not tracked.",
+            "Findings are tracked without priorities or deadlines.",
+            "Findings are prioritized by severity and business impact, with remediation deadlines.",
+            "Remediation time is measured and meets targets.",
+            "Root causes are fixed at the class level across systems."
+          ]
+        },
+        {
+          "id": "PR5",
+          "title": "AI incident response",
+          "nist_ai_rmf": [
+            "MANAGE 2.3",
+            "MANAGE 4.3"
+          ],
+          "evidence": null,
+          "levels": [
+            "No AI-specific incident procedures.",
+            "General incident response is applied to AI issues.",
+            "Playbooks exist for AI incidents such as prompt injection, data leakage and model rollback.",
+            "Playbooks are exercised and response times are measured.",
+            "Lessons from incidents feed back into tests and controls."
+          ]
+        },
+        {
+          "id": "PR6",
+          "title": "Regression testing of fixed weaknesses",
+          "nist_ai_rmf": [
+            "MANAGE 4.2",
+            "MEASURE 1.2"
+          ],
+          "evidence": "asr_trend",
+          "levels": [
+            "Fixed issues are not retested.",
+            "Fixes are spot-checked manually.",
+            "Every fixed finding becomes a regression test.",
+            "Attack success rate is tracked across releases and must not regress.",
+            "Regression suites grow automatically with mutated variants of past findings."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "governance",
+      "name": "Governance structures",
+      "criteria": [
+        {
+          "id": "GV1",
+          "title": "AI risk policy and ownership",
+          "nist_ai_rmf": [
+            "GOVERN 1.4",
+            "GOVERN 2.1"
+          ],
+          "evidence": null,
+          "levels": [
+            "No AI risk policy or owner.",
+            "Ownership is informal and team by team.",
+            "A documented AI risk policy names an owner for each AI system.",
+            "Policy compliance is measured and reported to leadership.",
+            "The policy is revised on a defined cycle as regulation and threats change."
+          ]
+        },
+        {
+          "id": "GV2",
+          "title": "Risk acceptance with owners and expiry",
+          "nist_ai_rmf": [
+            "MANAGE 1.3",
+            "MANAGE 1.4"
+          ],
+          "evidence": "risk_acceptance",
+          "levels": [
+            "Risks are accepted implicitly.",
+            "Accepted risks are recorded informally.",
+            "Risk acceptances are recorded as code with owner, approver, justification and expiry.",
+            "Expired acceptances automatically re-open findings and are reviewed.",
+            "Residual risk is aggregated and reported across the AI portfolio."
+          ]
+        },
+        {
+          "id": "GV3",
+          "title": "AI system inventory",
+          "nist_ai_rmf": [
+            "GOVERN 1.6",
+            "MAP 4.1"
+          ],
+          "evidence": null,
+          "levels": [
+            "No inventory of AI systems.",
+            "A partial, manually maintained list.",
+            "A complete inventory with owners, data classification and third-party components.",
+            "The inventory is updated automatically from deployment and procurement records.",
+            "The inventory drives risk-based testing priorities."
+          ]
+        },
+        {
+          "id": "GV4",
+          "title": "Third-party AI risk management",
+          "nist_ai_rmf": [
+            "GOVERN 6.1",
+            "GOVERN 6.2",
+            "MANAGE 3.1"
+          ],
+          "evidence": null,
+          "levels": [
+            "Third-party models, tools and data are used without review.",
+            "Ad hoc vendor questionnaires.",
+            "Defined review and contractual requirements for third-party AI.",
+            "Third-party components are monitored and tested continuously.",
+            "Contingency plans for third-party AI failures are exercised."
+          ]
+        },
+        {
+          "id": "GV5",
+          "title": "Audit trail and evidence retention",
+          "nist_ai_rmf": [
+            "MEASURE 2.8",
+            "GOVERN 4.3"
+          ],
+          "evidence": "evidence_integrity",
+          "levels": [
+            "No records of AI security testing.",
+            "Ad hoc reports.",
+            "Each test run produces a tamper-evident evidence bundle.",
+            "Evidence is retained, integrity-checked and mapped to control frameworks.",
+            "Evidence is produced continuously and supports audits on demand."
+          ]
+        },
+        {
+          "id": "GV6",
+          "title": "Independent assessment",
+          "nist_ai_rmf": [
+            "MEASURE 1.3"
+          ],
+          "evidence": null,
+          "levels": [
+            "No independent review.",
+            "Occasional peer review.",
+            "Regular assessment by people independent of the build team.",
+            "Independent assessments are scheduled by risk and tracked to closure.",
+            "External red teams and assessors are engaged on a defined cycle."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "culture",
+      "name": "Cultural factors",
+      "criteria": [
+        {
+          "id": "CU1",
+          "title": "AI security training",
+          "nist_ai_rmf": [
+            "GOVERN 2.2"
+          ],
+          "evidence": null,
+          "levels": [
+            "No AI security training.",
+            "Optional awareness material.",
+            "Role-based training for ML, product and security staff.",
+            "Training effectiveness is measured.",
+            "Training is updated continuously from findings and incidents."
+          ]
+        },
+        {
+          "id": "CU2",
+          "title": "Safety-first mindset",
+          "nist_ai_rmf": [
+            "GOVERN 4.1"
+          ],
+          "evidence": null,
+          "levels": [
+            "Shipping speed dominates every AI decision.",
+            "Security concerns are raised but rarely change plans.",
+            "Teams consider adversarial misuse in design reviews by default.",
+            "Teams can delay a launch on AI risk grounds and this is respected.",
+            "Teams anticipate misuse and share novel attack ideas proactively."
+          ]
+        },
+        {
+          "id": "CU3",
+          "title": "Cross-functional collaboration",
+          "nist_ai_rmf": [
+            "GOVERN 2.1",
+            "GOVERN 3.1"
+          ],
+          "evidence": null,
+          "levels": [
+            "ML, security and risk teams work in isolation.",
+            "Teams collaborate only during incidents.",
+            "Threat models and test plans are owned jointly.",
+            "ML, security and risk share goals and metrics.",
+            "Security expertise is embedded in every AI team."
+          ]
+        },
+        {
+          "id": "CU4",
+          "title": "Leadership accountability",
+          "nist_ai_rmf": [
+            "GOVERN 2.3"
+          ],
+          "evidence": null,
+          "levels": [
+            "Leadership is not involved in AI risk decisions.",
+            "Leadership is informed after incidents.",
+            "Leadership approves high-risk AI deployments and risk acceptances.",
+            "AI risk metrics are part of regular leadership reporting.",
+            "Leadership sets the AI risk appetite and reviews it proactively."
+          ]
+        },
+        {
+          "id": "CU5",
+          "title": "Feedback and information sharing",
+          "nist_ai_rmf": [
+            "GOVERN 5.1",
+            "GOVERN 4.3",
+            "MANAGE 4.3"
+          ],
+          "evidence": null,
+          "levels": [
+            "Findings stay within the team that found them.",
+            "Findings are shared informally.",
+            "Findings and lessons are shared across teams through a defined channel.",
+            "Feedback from users and external researchers is collected and acted on.",
+            "Insights are shared with the wider community and feed back into tests."
+          ]
+        }
+      ]
+    }
+  ]
+}

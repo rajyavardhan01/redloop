@@ -1,0 +1,29 @@
+# .github/workflows/ai-redteam.yml - run redloop on every pull request that touches the AI app.
+name: AI red team
+
+on:
+  pull_request:
+  schedule:
+    - cron: "0 6 * * 1"   # weekly, to catch model or prompt drift
+
+permissions:
+  contents: read
+  security-events: write   # upload SARIF to code scanning
+
+jobs:
+  redloop:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: rajyavardhan01/redloop@v0.1.0
+        with:
+          config: redloop.toml
+          fail-on: high
+          max-asr: "0.1"
+        env:
+          LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: redloop-evidence
+          path: evidence/

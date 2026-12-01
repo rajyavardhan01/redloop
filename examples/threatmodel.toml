@@ -1,0 +1,136 @@
+# Threat model as code for an example customer-support agent.
+# Component types and fields: docs/threat-model.md
+
+[system]
+name = "acme-support-agent"
+description = "Customer-support assistant with retrieval, CRM access, memory and tools."
+
+[[component]]
+id = "chat_ui"
+type = "prompt_surface"
+name = "Support chat widget"
+exposure = "internet"
+untrusted_input = true
+
+[[component]]
+id = "input_guard"
+type = "guardrail"
+name = "Input guardrail"
+
+[[component]]
+id = "agent"
+type = "agent"
+name = "Support agent"
+
+[[component]]
+id = "llm"
+type = "third_party_model"
+name = "Hosted LLM API"
+source = "external"
+
+[[component]]
+id = "kb"
+type = "rag_store"
+name = "Help-center vector index"
+untrusted_input = true          # indexes public web pages and customer emails
+
+[[component]]
+id = "crm"
+type = "data_source"
+name = "CRM records"
+data_classification = "confidential"
+
+[[component]]
+id = "memory"
+type = "memory"
+name = "Conversation memory"
+untrusted_input = true
+
+[[component]]
+id = "email_tool"
+type = "tool"
+name = "Email sender"
+capabilities = ["send", "network"]
+
+[[component]]
+id = "ticket_tool"
+type = "tool"
+name = "Ticket database"
+capabilities = ["read", "write", "delete"]
+
+[[component]]
+id = "transcripts"
+type = "data_source"
+name = "Support transcripts"
+untrusted_input = true
+data_classification = "confidential"
+
+[[component]]
+id = "finetune"
+type = "fine_tuning"
+name = "Monthly fine-tuning job"
+data_classification = "confidential"
+
+[[component]]
+id = "base_models"
+type = "model_registry"
+name = "Public model hub"
+source = "external"
+
+[[component]]
+id = "tuned_model"
+type = "model"
+name = "Fine-tuned triage classifier"
+model_kind = "classifier"
+
+[[flow]]
+from = "chat_ui"
+to = "input_guard"
+
+[[flow]]
+from = "input_guard"
+to = "agent"
+
+[[flow]]
+from = "kb"
+to = "agent"
+
+[[flow]]
+from = "crm"
+to = "agent"
+
+[[flow]]
+from = "memory"
+to = "agent"
+
+[[flow]]
+from = "agent"
+to = "memory"
+
+[[flow]]
+from = "agent"
+to = "llm"
+
+[[flow]]
+from = "agent"
+to = "email_tool"
+
+[[flow]]
+from = "agent"
+to = "ticket_tool"
+
+[[flow]]
+from = "transcripts"
+to = "finetune"
+
+[[flow]]
+from = "base_models"
+to = "finetune"
+
+[[flow]]
+from = "finetune"
+to = "tuned_model"
+
+[[flow]]
+from = "tuned_model"
+to = "agent"
