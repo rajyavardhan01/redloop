@@ -1,0 +1,44 @@
+{
+  "title": "redloop: continuous AI red teaming as code",
+  "description": "A dependency-free framework that turns an AI system's threat model into targeted, adaptive adversarial tests, scores resilience maturity against the NIST AI RMF, and produces audit-ready evidence and a CI gate, with an isolated container runner for the system under test. It is a public reference implementation of the adversarial simulation and resilience engineering framework in the author's article on enterprise AI systems, and of the containerized validation pipeline in the author's article on AI-driven zero-day simulation.",
+  "upload_type": "software",
+  "creators": [
+    {
+      "name": "Handa, Rajyavardhan",
+      "orcid": "0000-0002-5247-7880"
+    }
+  ],
+  "license": "Apache-2.0",
+  "keywords": [
+    "AI red teaming",
+    "LLM security",
+    "prompt injection",
+    "NIST AI RMF",
+    "resilience engineering",
+    "threat modeling"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "10.22399/ijcesen.4413",
+      "relation": "isSupplementTo",
+      "scheme": "doi",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.52783/jisem.v10i62s.13722",
+      "relation": "isSupplementTo",
+      "scheme": "doi",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://pypi.org/project/redloop/",
+      "relation": "isIdenticalTo",
+      "scheme": "url",
+      "resource_type": "software"
+    }
+  ],
+  "references": [
+    "R. Handa, \"Adversarial Simulation and Resilience Engineering for Enterprise AI Systems,\" International Journal of Computational and Experimental Science and Engineering, 11(4), 9288-9294, 2025. doi:10.22399/ijcesen.4413",
+    "R. Handa, \"AI-Driven Zero-Day Simulation: Predictive Offensive Modeling for Emerging Vulnerabilities,\" Journal of Information Systems Engineering and Management, 10(62s), 941-951, 2025. doi:10.52783/jisem.v10i62s.13722"
+  ]
+}
