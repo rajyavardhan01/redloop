@@ -6,6 +6,7 @@ then scores your resilience maturity and produces audit-ready evidence plus a CI
 Zero dependencies.
 
 [![CI](https://github.com/rajyavardhan01/redloop/actions/workflows/ci.yml/badge.svg)](https://github.com/rajyavardhan01/redloop/actions/workflows/ci.yml)
+[![PyPI](https://img.shields.io/pypi/v/redloop.svg)](https://pypi.org/project/redloop/)
 [![Live model](https://github.com/rajyavardhan01/redloop/actions/workflows/live-model.yml/badge.svg)](https://github.com/rajyavardhan01/redloop/actions/workflows/live-model.yml)
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
 ![Python](https://img.shields.io/badge/python-3.11%2B-blue.svg)
@@ -51,7 +52,7 @@ verify. redloop links those steps:
 ## Quickstart
 
 ```sh
-pip install git+https://github.com/rajyavardhan01/redloop
+pip install redloop
 # or from a clone, with nothing to install:
 PYTHONPATH=src python -m redloop run --target mock
 ```
