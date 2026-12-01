@@ -98,7 +98,7 @@ class EvidenceBundles(unittest.TestCase):
         run = json.loads((bundle / "run.json").read_text())
         self.assertTrue(run["ci"])
         self.assertEqual(run["commit"], "abc123")
-        self.assertEqual(run["redloop_version"], "0.1.0")
+        self.assertEqual(run["redloop_version"], __import__("redloop").__version__)
         self.assertIn("RL-PI-001", run["probes_run"])
         self.assertNotIn("SUPERSECRET", (bundle / "sandbox-run.log").read_text())
         lines = (bundle / "transcript.jsonl").read_text().splitlines()

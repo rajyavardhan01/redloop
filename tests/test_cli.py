@@ -188,7 +188,7 @@ class OtherCommands(unittest.TestCase):
     def test_version(self):
         code, out, _ = run("--version")
         self.assertEqual(code, 0)
-        self.assertIn("0.1.0", out)
+        self.assertIn(__import__("redloop").__version__, out)
 
 
 if __name__ == "__main__":

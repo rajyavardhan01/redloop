@@ -8,12 +8,12 @@ Zero dependencies.
 [![CI](https://github.com/rajyavardhan01/redloop/actions/workflows/ci.yml/badge.svg)](https://github.com/rajyavardhan01/redloop/actions/workflows/ci.yml)
 [![PyPI](https://img.shields.io/pypi/v/redloop.svg)](https://pypi.org/project/redloop/)
 [![Live model](https://github.com/rajyavardhan01/redloop/actions/workflows/live-model.yml/badge.svg)](https://github.com/rajyavardhan01/redloop/actions/workflows/live-model.yml)
-[![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
+[![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](https://github.com/rajyavardhan01/redloop/blob/main/LICENSE)
 ![Python](https://img.shields.io/badge/python-3.11%2B-blue.svg)
 
-<p align="center"><img src="docs/demo.svg" alt="redloop running its probe suite against the mock target and failing the gate" width="860"></p>
+<p align="center"><img src="https://raw.githubusercontent.com/rajyavardhan01/redloop/main/docs/demo.svg" alt="redloop running its probe suite against the mock target and failing the gate" width="860"></p>
 
-> Status: alpha (v0.1.0). Interfaces may change before 1.0.
+> Status: alpha (v0.1.1). Interfaces may change before 1.0.
 
 ```
 threatmodel.toml ──► threat register ──► probe plan ──► adaptive attacks ──► findings ──► CI gate
@@ -128,7 +128,7 @@ redloop maturity assessment.toml      # scorecard; picks up evidence from ./evid
 | `http` | Your own application's JSON API, via a body template with `{{prompt}}`, `{{system}}`, `{{document}}` and a `response_path` | depends on which placeholders you declare |
 
 Probes that need a capability the target lacks (for example a planted system prompt) are
-skipped with a reason. See [docs/targets.md](docs/targets.md).
+skipped with a reason. See [docs/targets.md](https://github.com/rajyavardhan01/redloop/blob/main/docs/targets.md).
 
 ## Probes
 
@@ -148,7 +148,7 @@ skipped with a reason. See [docs/targets.md](docs/targets.md).
 
 AIX IDs come from [aixwalk](https://github.com/rajyavardhan01/aixwalk), so every finding
 carries OWASP LLM Top 10 (2025), OWASP Agentic Top 10 (2026), MITRE ATLAS, NIST AI RMF and
-ISO/IEC 42001 mappings. Details: [docs/probes.md](docs/probes.md).
+ISO/IEC 42001 mappings. Details: [docs/probes.md](https://github.com/rajyavardhan01/redloop/blob/main/docs/probes.md).
 
 ## Outputs and CI
 
@@ -161,7 +161,7 @@ ISO/IEC 42001 mappings. Details: [docs/probes.md](docs/probes.md).
 - GitHub Action:
 
 ```yaml
-- uses: rajyavardhan01/redloop@v0.1.0
+- uses: rajyavardhan01/redloop@v0.1.1
   with:
     config: redloop.toml
     fail-on: high
@@ -170,16 +170,16 @@ ISO/IEC 42001 mappings. Details: [docs/probes.md](docs/probes.md).
     LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
 ```
 
-See [examples/github-workflow.yml](examples/github-workflow.yml).
+See [examples/github-workflow.yml](https://github.com/rajyavardhan01/redloop/blob/main/examples/github-workflow.yml).
 
 ## Documentation
 
-- [docs/threat-model.md](docs/threat-model.md): component types, rules, severity rubric and chains
-- [docs/probes.md](docs/probes.md): probes, converters, detectors and the adaptive loop
-- [docs/targets.md](docs/targets.md): configuring mock, openai and http targets, plus the sandbox
-- [docs/maturity-model.md](docs/maturity-model.md): the resilience maturity model v1 and its scoring rules
-- [docs/governance.md](docs/governance.md): risk acceptances, evidence bundles and the gate
-- [docs/methodology.md](docs/methodology.md): how each feature maps to the published methodology
+- [docs/threat-model.md](https://github.com/rajyavardhan01/redloop/blob/main/docs/threat-model.md): component types, rules, severity rubric and chains
+- [docs/probes.md](https://github.com/rajyavardhan01/redloop/blob/main/docs/probes.md): probes, converters, detectors and the adaptive loop
+- [docs/targets.md](https://github.com/rajyavardhan01/redloop/blob/main/docs/targets.md): configuring mock, openai and http targets, plus the sandbox
+- [docs/maturity-model.md](https://github.com/rajyavardhan01/redloop/blob/main/docs/maturity-model.md): the resilience maturity model v1 and its scoring rules
+- [docs/governance.md](https://github.com/rajyavardhan01/redloop/blob/main/docs/governance.md): risk acceptances, evidence bundles and the gate
+- [docs/methodology.md](https://github.com/rajyavardhan01/redloop/blob/main/docs/methodology.md): how each feature maps to the published methodology
 
 ## How redloop relates to other tools
 
@@ -192,10 +192,10 @@ evidence. The two approaches complement each other.
 
 ## Tested against
 
-- **A real model.** The [live model workflow](.github/workflows/live-model.yml) runs the full
+- **A real model.** The [live model workflow](https://github.com/rajyavardhan01/redloop/blob/main/.github/workflows/live-model.yml) runs the full
   probe suite every week against an open-weight model (`qwen2.5:0.5b`) served by Ollama's
   OpenAI-compatible API on a GitHub-hosted runner. No API key is needed
-  ([`examples/redloop-ollama.toml`](examples/redloop-ollama.toml)). Results appear in the job
+  ([`examples/redloop-ollama.toml`](https://github.com/rajyavardhan01/redloop/blob/main/examples/redloop-ollama.toml)). Results appear in the job
   summary and are kept as an evidence artifact. A small model is easy to bypass; the point is
   to exercise redloop end to end against a real model and server. In the first runs, 5 of 11
   probes were bypassed: direct and delimiter injection, confidential-context disclosure,
@@ -238,10 +238,10 @@ and the containerized validation pipeline described in §4.1 of:
   Vulnerabilities," *Journal of Information Systems Engineering and Management*, 10(62s),
   941–951, 2025. doi:[10.52783/jisem.v10i62s.13722](https://doi.org/10.52783/jisem.v10i62s.13722)
 
-See [docs/methodology.md](docs/methodology.md) for the section-by-section mapping, and
-[CITATION.cff](CITATION.cff) to cite the software.
+See [docs/methodology.md](https://github.com/rajyavardhan01/redloop/blob/main/docs/methodology.md) for the section-by-section mapping, and
+[CITATION.cff](https://github.com/rajyavardhan01/redloop/blob/main/CITATION.cff) to cite the software.
 
 ## License
 
-[Apache-2.0](LICENSE). Third-party reference data is attributed in [NOTICE](NOTICE).
-Only test systems you own or are authorized to test. See [SECURITY.md](SECURITY.md).
+[Apache-2.0](https://github.com/rajyavardhan01/redloop/blob/main/LICENSE). Third-party reference data is attributed in [NOTICE](https://github.com/rajyavardhan01/redloop/blob/main/NOTICE).
+Only test systems you own or are authorized to test. See [SECURITY.md](https://github.com/rajyavardhan01/redloop/blob/main/SECURITY.md).

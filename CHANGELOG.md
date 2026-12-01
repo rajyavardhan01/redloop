@@ -4,6 +4,15 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
 [Semantic Versioning](https://semver.org/).
 
+## [0.1.1] - 2026-12-01
+
+### Changed
+
+- README uses absolute links, so the demo, badges and links also work on PyPI.
+- Release workflow: re-running a release updates it instead of failing.
+- OpenSSF Scorecard workflow uses `scorecard-action` v2.6.0.
+- README records the first results against a real open-weight model.
+
 ## [0.1.0] - 2026-11-30
 
 ### Added
@@ -38,4 +47,5 @@ All notable changes to this project are documented here. The format follows
 - Outputs: text, Markdown, JSON, SARIF 2.1.0. CI gate on severity and attack success rate.
 - Composite GitHub Action.
 
+[0.1.1]: https://github.com/rajyavardhan01/redloop/compare/v0.1.0...v0.1.1
 [0.1.0]: https://github.com/rajyavardhan01/redloop/releases/tag/v0.1.0

@@ -12,7 +12,7 @@ body:
     attributes:
       label: redloop version
       description: Output of `redloop --version`
-      placeholder: "redloop 0.1.0"
+      placeholder: "redloop 0.1.1"
     validations:
       required: true
   - type: input
