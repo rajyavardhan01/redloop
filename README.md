@@ -10,6 +10,8 @@ Zero dependencies.
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
 ![Python](https://img.shields.io/badge/python-3.11%2B-blue.svg)
 
+<p align="center"><img src="docs/demo.svg" alt="redloop running its probe suite against the mock target and failing the gate" width="860"></p>
+
 > Status: alpha (v0.1.0). Interfaces may change before 1.0.
 
 ```
