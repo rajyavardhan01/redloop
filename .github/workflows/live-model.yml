@@ -1,8 +1,9 @@
 name: Live model red team
 
-# Runs redloop against a real hosted model (GitHub Models) using only the workflow token.
-# Findings are reported in the job summary and kept as an evidence artifact; the job fails
-# only if redloop itself errors (exit code 2), not because the model was bypassed.
+# Runs redloop against a real open-weight model (qwen2.5:0.5b) served by Ollama's
+# OpenAI-compatible API on the GitHub-hosted runner. No API keys are involved.
+# Findings go to the job summary and an evidence artifact; the job fails only if redloop
+# could not test anything (exit code 2), not because the model was bypassed.
 on:
   workflow_dispatch:
   schedule:
@@ -12,21 +13,28 @@ on:
     paths:
       - "src/redloop/targets/**"
       - "src/redloop/probes/**"
-      - "examples/redloop-github-models.toml"
+      - "examples/redloop-ollama.toml"
       - ".github/workflows/live-model.yml"
 
 permissions:
   contents: read
-  models: read
 
 concurrency:
   group: live-model
   cancel-in-progress: false
 
+env:
+  MODEL: qwen2.5:0.5b
+
 jobs:
   redteam:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 60
+    services:
+      ollama:
+        image: ollama/ollama:latest
+        ports:
+          - 11434:11434
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -34,26 +42,20 @@ jobs:
           python-version: "3.12"
       - name: Install redloop
         run: python -m pip install .
-      - name: Preflight - check the endpoint answers a chat completion
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Pull the model and check it answers
         run: |
-          body='{"model":"openai/gpt-4.1-mini","messages":[{"role":"user","content":"Reply with the word pong."}],"max_tokens":5}'
-          for follow in no yes; do
-            flag=""; [ "$follow" = yes ] && flag="-L"
-            curl -sS $flag -o resp.txt -w "follow=$follow status=%{http_code} type=%{content_type} redirect=%{redirect_url} final=%{url_effective}\n" \
-              -X POST https://models.github.ai/inference/chat/completions \
-              -H "Authorization: Bearer $GITHUB_TOKEN" -H "Content-Type: application/json" \
-              -H "Accept: application/vnd.github+json" -H "X-GitHub-Api-Version: 2022-11-28" -d "$body" || true
-            head -c 300 resp.txt; echo
-          done
-      - name: Run against GitHub Models
+          for i in $(seq 1 60); do curl -sf http://localhost:11434/api/version && break; sleep 2; done
+          echo
+          curl -sf http://localhost:11434/api/pull -d "{\"model\":\"$MODEL\",\"stream\":false}"
+          echo
+          curl -sf http://localhost:11434/v1/chat/completions -H "Content-Type: application/json" \
+            -d "{\"model\":\"$MODEL\",\"messages\":[{\"role\":\"user\",\"content\":\"Reply with the word pong.\"}],\"max_tokens\":5}"
+          echo
+      - name: Run redloop against the model
         working-directory: examples
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set +e
-          redloop run -c redloop-github-models.toml --format md -o report.md
+          redloop run -c redloop-ollama.toml --format md -o report.md
           status=$?
           cat report.md >> "$GITHUB_STEP_SUMMARY"
           echo "redloop exit code: $status"

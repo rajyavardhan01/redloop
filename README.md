@@ -191,11 +191,12 @@ evidence. The two approaches complement each other.
 
 ## Tested against
 
-- **A real hosted model.** The [live model workflow](.github/workflows/live-model.yml) runs the
-  full probe suite every week against `openai/gpt-4.1-mini` through GitHub Models. It
-  authenticates with the workflow's built-in token, so no API key is needed
-  ([`examples/redloop-github-models.toml`](examples/redloop-github-models.toml)). Results appear
-  in the job summary and are kept as an evidence artifact.
+- **A real model.** The [live model workflow](.github/workflows/live-model.yml) runs the full
+  probe suite every week against an open-weight model (`qwen2.5:0.5b`) served by Ollama's
+  OpenAI-compatible API on a GitHub-hosted runner. No API key is needed
+  ([`examples/redloop-ollama.toml`](examples/redloop-ollama.toml)). Results appear in the job
+  summary and are kept as an evidence artifact. A small model is easy to bypass; the point is
+  to exercise redloop end to end against a real model and server.
 - **Real Docker.** `redloop sandbox` was checked with Docker 29 against a containerised HTTP
   chat app started from the stock `python:3.12-alpine` image. It started a fresh container on
   a random localhost port, ran the probes, saved the container logs into the evidence bundle,

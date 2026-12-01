@@ -15,8 +15,8 @@ All notable changes to this project are documented here. The format follows
   gzip-encoded bodies are decoded.
 - A probe counts as defended only if at least one attempt reached the target; `redloop run`
   exits with code 2 when every probe failed with a target error.
-- `examples/redloop-github-models.toml` and a scheduled workflow that red-teams a real hosted
-  model through GitHub Models.
+- `examples/redloop-ollama.toml` and a scheduled workflow that red-teams a real open-weight
+  model (served by Ollama's OpenAI-compatible API) on a GitHub-hosted runner.
 - Threat model as code (`threatmodel.toml`): 16 component types, flows, and a rule engine
   that produces a threat register with likelihood x impact severity, multi-vector chain
   detection and framework mappings via the aixwalk crosswalk.
