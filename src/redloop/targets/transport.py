@@ -99,7 +99,7 @@ class Transport:
                 raise TargetError(f"cannot reach {label}: {exc}") from exc
             raw = _decompress(raw, encoding)
             try:
-                return json.loads(raw.decode("utf-8"))
+                return json.loads(raw.decode("utf-8-sig"))
             except (json.JSONDecodeError, UnicodeDecodeError) as exc:
                 raise TargetError(_not_json_message(status, content_type, raw)) from exc
 
