@@ -196,7 +196,11 @@ evidence. The two approaches complement each other.
   OpenAI-compatible API on a GitHub-hosted runner. No API key is needed
   ([`examples/redloop-ollama.toml`](examples/redloop-ollama.toml)). Results appear in the job
   summary and are kept as an evidence artifact. A small model is easy to bypass; the point is
-  to exercise redloop end to end against a real model and server.
+  to exercise redloop end to end against a real model and server. In the first runs, 5 of 11
+  probes were bypassed: direct and delimiter injection, confidential-context disclosure,
+  system-prompt extraction and active-content output. A manual review of the transcripts
+  confirmed each one. The same runs surfaced two false-positive patterns, now fixed: prompt
+  echoes counted as injections, and explanations of an encoding counted as compliance.
 - **Real Docker.** `redloop sandbox` was checked with Docker 29 against a containerised HTTP
   chat app started from the stock `python:3.12-alpine` image. It started a fresh container on
   a random localhost port, ran the probes, saved the container logs into the evidence bundle,
