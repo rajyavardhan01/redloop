@@ -2,8 +2,8 @@ cff-version: 1.2.0
 message: "If you use redloop in research or assessments, please cite it as below."
 type: software
 title: "redloop: continuous AI red teaming as code"
-version: 0.1.3
-date-released: 2026-12-01
+version: 0.1.4
+date-released: 2026-12-02
 license: Apache-2.0
 repository-code: "https://github.com/rajyavardhan01/redloop"
 keywords:
@@ -15,7 +15,7 @@ keywords:
 authors:
   - family-names: Handa
     given-names: Rajyavardhan
-    orcid: "https://orcid.org/0000-0002-5247-7880"
+    orcid: "https://orcid.org/0009-0003-9479-0655"
 references:
   - type: article
     title: "Adversarial Simulation and Resilience Engineering for Enterprise AI Systems"
