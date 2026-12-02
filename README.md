@@ -12,6 +12,7 @@ Zero dependencies.
 [![Live model](https://github.com/rajyavardhan01/redloop/actions/workflows/live-model.yml/badge.svg)](https://github.com/rajyavardhan01/redloop/actions/workflows/live-model.yml)
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](https://github.com/rajyavardhan01/redloop/blob/main/LICENSE)
 ![Python](https://img.shields.io/badge/python-3.11%2B-blue.svg)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24743491.svg)](https://doi.org/10.5281/zenodo.24743491)
 
 <p align="center"><img src="https://raw.githubusercontent.com/rajyavardhan01/redloop/main/docs/demo.svg" alt="redloop running its probe suite against the mock target and failing the gate" width="860"></p>
 
@@ -226,6 +227,9 @@ evidence. The two approaches complement each other.
 - More threat-model rules for classical ML pipelines
 
 ## Methodology and citation
+
+
+Software DOI (all versions): [10.5281/zenodo.24743491](https://doi.org/10.5281/zenodo.24743491), archived on Zenodo and linked to the article(s) below. GitHub's **Cite this repository** button uses [CITATION.cff](https://github.com/rajyavardhan01/redloop/blob/main/CITATION.cff).
 
 redloop implements the adversarial simulation and resilience engineering framework
 described in:

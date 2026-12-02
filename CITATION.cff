@@ -3,6 +3,7 @@ message: "If you use redloop in research or assessments, please cite it as below
 type: software
 title: "redloop: continuous AI red teaming as code"
 version: 0.1.4
+doi: 10.5281/zenodo.24743491
 date-released: 2026-12-02
 license: Apache-2.0
 repository-code: "https://github.com/rajyavardhan01/redloop"
