@@ -8,6 +8,7 @@ Zero dependencies.
 [![CI](https://github.com/rajyavardhan01/redloop/actions/workflows/ci.yml/badge.svg)](https://github.com/rajyavardhan01/redloop/actions/workflows/ci.yml)
 [![PyPI](https://img.shields.io/pypi/v/redloop.svg)](https://pypi.org/project/redloop/)
 [![OpenSSF Scorecard](https://api.securityscorecards.dev/projects/github.com/rajyavardhan01/redloop/badge)](https://scorecard.dev/viewer/?uri=github.com/rajyavardhan01/redloop)
+[![OpenSSF Best Practices](https://www.bestpractices.dev/projects/17388/badge)](https://www.bestpractices.dev/projects/17388)
 [![Live model](https://github.com/rajyavardhan01/redloop/actions/workflows/live-model.yml/badge.svg)](https://github.com/rajyavardhan01/redloop/actions/workflows/live-model.yml)
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](https://github.com/rajyavardhan01/redloop/blob/main/LICENSE)
 ![Python](https://img.shields.io/badge/python-3.11%2B-blue.svg)
