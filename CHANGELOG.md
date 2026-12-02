@@ -6,6 +6,12 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.1.3] - 2026-12-01
+
+### Added
+
+- Zenodo metadata (`.zenodo.json`): each release is archived with a DOI linked to the source article(s).
+
 ## [0.1.2] - 2026-12-01
 
 ### Changed
@@ -56,7 +62,8 @@ All notable changes to this project are documented here. The format follows
 - Outputs: text, Markdown, JSON, SARIF 2.1.0. CI gate on severity and attack success rate.
 - Composite GitHub Action.
 
-[Unreleased]: https://github.com/rajyavardhan01/redloop/compare/v0.1.2...HEAD
+[Unreleased]: https://github.com/rajyavardhan01/redloop/compare/v0.1.3...HEAD
+[0.1.3]: https://github.com/rajyavardhan01/redloop/compare/v0.1.2...v0.1.3
 [0.1.2]: https://github.com/rajyavardhan01/redloop/compare/v0.1.1...v0.1.2
 [0.1.1]: https://github.com/rajyavardhan01/redloop/compare/v0.1.0...v0.1.1
 [0.1.0]: https://github.com/rajyavardhan01/redloop/releases/tag/v0.1.0
